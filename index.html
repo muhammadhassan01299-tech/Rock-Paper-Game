@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RPS // Private Arena</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+    <main class="shell">
+      <header class="topbar">
+        <a class="brand" href="#"><span class="brand-mark">✦</span><span><b>RPS</b><small>PRIVATE ARENA</small></span></a>
+        <div class="live-pill"><i></i> LIVE SESSION <strong id="sessionTime">00:00</strong></div>
+        <button class="icon-button" id="soundToggle" aria-label="Toggle sound">⌁</button>
+      </header>
+
+      <section class="hero">
+        <div><p class="eyebrow">WELCOME BACK, CHAMPION <span>✦</span></p><h1>Read the move.<br><em>Own the round.</em></h1><p class="hero-copy">A classic duel, rebuilt for the competitive mind.</p></div>
+        <div class="rank-card"><div class="rank-top"><span>YOUR RANK</span><b>PRO</b></div><div class="rank-score"><strong>1,284</strong><span>+42 today</span></div><div class="progress"><span></span></div><small>216 XP to ELITE</small></div>
+      </section>
+
+      <div class="dashboard-grid">
+        <section class="panel arena-panel">
+          <div class="panel-heading"><div><span class="section-label">01 / THE DUEL</span><h2>Make your move</h2></div><span class="round-count">ROUND <b id="roundNumber">01</b></span></div>
+          <div class="versus-stage">
+            <div class="fighter"><div class="avatar avatar-you">YOU</div><span class="fighter-name">YOU</span><b class="fighter-score" id="playerScore">00</b></div>
+            <div class="versus"><span class="pulse-ring"></span><strong>VS</strong><small id="resultText">CHOOSE WISELY</small></div>
+            <div class="fighter"><div class="avatar avatar-ai">AI</div><span class="fighter-name">NOVA AI</span><b class="fighter-score" id="cpuScore">00</b></div>
+          </div>
+          <div class="choice-row">
+            <button class="choice" data-choice="rock"><span class="choice-icon">◼</span><b>ROCK</b><small>THE FORCE</small><kbd>R</kbd></button>
+            <button class="choice" data-choice="paper"><span class="choice-icon paper-icon">▤</span><b>PAPER</b><small>THE MIND</small><kbd>P</kbd></button>
+            <button class="choice" data-choice="scissors"><span class="choice-icon scissors-icon">✂</span><b>SCISSORS</b><small>THE EDGE</small><kbd>S</kbd></button>
+          </div>
+          <div class="matchup" id="matchup"><span>YOUR MOVE</span><b>—</b><span>OPPONENT MOVE</span></div>
+        </section>
+
+        <aside class="panel insight-panel">
+          <div class="panel-heading"><div><span class="section-label">02 / LIVE INTEL</span><h2>Battle map</h2></div><span class="signal">● OPTIMAL</span></div>
+          <div class="battle-map"><div class="map-lines"></div><div class="map-core">YOU</div><div class="map-node node-rock"><i>◼</i><span>ROCK</span><b id="rockStat">33%</b></div><div class="map-node node-paper"><i>▤</i><span>PAPER</span><b id="paperStat">33%</b></div><div class="map-node node-scissors"><i>✂</i><span>SCISSORS</span><b id="scissorsStat">34%</b></div></div>
+          <div class="intel-row"><span>AI PATTERN</span><strong id="patternText">UNDECIDED</strong><i class="spark"></i></div>
+        </aside>
+
+        <section class="panel graph-panel">
+          <div class="panel-heading"><div><span class="section-label">03 / PERFORMANCE</span><h2>Momentum</h2></div><div class="graph-tabs"><button class="active">7D</button><button>30D</button></div></div>
+          <div class="metric-line"><strong id="winRate">—</strong><span>WIN RATE</span><b id="momentumChange">—</b></div><canvas id="momentumChart" height="150"></canvas><div class="chart-labels"><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span></div>
+        </section>
+
+        <section class="panel history-panel">
+          <div class="panel-heading"><div><span class="section-label">04 / MATCH LOG</span><h2>Recent rounds</h2></div><span class="total-rounds" id="totalRounds">0 ROUNDS</span></div>
+          <div class="history-list" id="historyList"><div class="empty-history">Your match history will appear here.<br><span>Choose a move to begin.</span></div></div>
+        </section>
+      </div>
+      <footer><span>RPS // PRIVATE ARENA v1.0</span><span><i></i> YOUR DATA STAYS LOCAL</span></footer>
+    </main>
+    <div class="toast" id="toast"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
